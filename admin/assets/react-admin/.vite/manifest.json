@@ -1,0 +1,11 @@
+{
+  "src/main.tsx": {
+    "file": "assets/main-CAmefuCO.js",
+    "name": "main",
+    "src": "src/main.tsx",
+    "isEntry": true,
+    "css": [
+      "assets/main-Bkm5ElfF.css"
+    ]
+  }
+}

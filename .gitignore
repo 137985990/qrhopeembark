@@ -1,2 +1,8 @@
 config.php
 *.bak-*
+admin-react/node_modules/
+*.tar.gz
+backups-*/
+backups-hope-old-server/
+classified-by-agent-*/
+*-verification-*.png
