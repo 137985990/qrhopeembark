@@ -101,7 +101,9 @@ try {
 
     $email = qr_submission_email_from_answers($submissionAnswers);
     if ($email !== '') {
-        qr_send_post_submit_email($email, $code, $submissionNo, $code, $channelKey);
+        $studentName = qr_submission_student_name($submissionAnswers);
+        $recipientName = $studentName !== '' ? $studentName : '';
+        qr_send_post_submit_email($email, $recipientName, $submissionNo, $code, $channelKey);
     }
 
     qr_public_submit_json_response([

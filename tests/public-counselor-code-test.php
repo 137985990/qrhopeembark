@@ -41,7 +41,9 @@ assert_public_code_not_contains('招生顾问：<?php echo qr_h($code); ?>。请
 assert_public_code_contains('advisor_label', $intakeApi, 'Public intake API should expose the configured advisor Code label.');
 assert_public_code_contains('show_advisor_code', $intakeApi, 'Public intake API should preserve advisor Code visibility setting.');
 assert_public_code_contains('code', $intakeApi, 'Public intake API should return the counselor Code needed by the React form.');
-assert_public_code_contains('qr_send_post_submit_email($email, $code, $submissionNo, $code, $channelKey)', $submitApi, 'Post-submit email template display name should use the counselor Code.');
+assert_public_code_contains('$studentName = qr_submission_student_name($submissionAnswers);', $submitApi, 'Post-submit email recipient name should be read from the submitted student name.');
+assert_public_code_contains('qr_send_post_submit_email($email, $recipientName, $submissionNo, $code, $channelKey)', $submitApi, 'Post-submit email log recipient should use the submitted student name, while counselor Code stays in the counselor field.');
+assert_public_code_not_contains('qr_send_post_submit_email($email, $code, $submissionNo, $code, $channelKey)', $submitApi, 'Post-submit email log recipient should not use the counselor Code as the recipient name.');
 assert_public_code_not_contains('$displayName = trim((string)($counselor[\'name\']', $intakeApi, 'Public QR flow must not expose counselor real names.');
 assert_public_code_not_contains('当前顾问', $intakeApi, 'Channel chooser should not render counselor display names.');
 assert_public_code_not_contains('$displayName = trim((string)($row[\'name\']', $success, 'Success page should not fetch counselor real names for display.');
